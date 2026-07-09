@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YuScan — 数字身份认证与交易平台合作服务</title>
+<meta name="description" content="YuScan 为交易平台提供身份认证、风险协作与合作接入服务，覆盖 BigONE、dYdX、CoinEx、BitMart、LBank、XT.com 等合作伙伴。">
+<link rel="canonical" href="https://yuscan.li/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%234B49F5'/%3E%3Ccircle cx='17' cy='9' r='3' fill='white'/%3E%3Ccircle cx='9' cy='23' r='3' fill='white'/%3E%3Ccircle cx='25' cy='23' r='3' fill='white'/%3E%3Cg stroke='white' stroke-width='1.6'%3E%3Cpath d='M15 11.5 11 20.5M19 11.5l4 9M11.7 23h10.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#4B49F5">
+<meta property="og:title" content="YuScan — 数字身份认证与交易平台合作服务">
+<meta property="og:description" content="覆盖 BigONE、dYdX、CoinEx、BitMart、LBank、XT.com 等交易平台合作伙伴。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuscan.li/">
+<meta property="og:site_name" content="YuScan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YuScan — 数字身份认证与交易平台合作服务">
+<meta name="twitter:description" content="覆盖 BigONE、dYdX、CoinEx、BitMart、LBank、XT.com 等交易平台合作伙伴。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FbFcFe; --bg-soft:#F4F6FC; --bg-soft2:#EEF2FB; --panel:#FFFFFF;
+  --ink:#0B1020; --ink-2:#48516A; --ink-3:#8B93A8; --ink-4:#AEB6C8;
+  --line:#E7EBF5; --line-2:#EFF2FA;
+  --brand:#4B49F5; --brand-2:#7A5BFF; --brand-ink:#3431C9;
+  --accent:#0AB7D6; --accent-2:#27C7A8;
+  --ok:#10B981; --ok-bg:#E7F8F1; --warn:#F59E0B; --warn-bg:#FEF4E3;
+  --bad:#EF4747; --bad-bg:#FDECEC; --gold:#C8A227;
+  --grad:linear-gradient(118deg,#4B49F5 0%,#7A5BFF 44%,#0AB7D6 100%);
+  --grad-soft:linear-gradient(118deg,#EEF0FF 0%,#F3EEFF 50%,#E6FaFD 100%);
+  --r:14px; --r-sm:10px; --r-lg:22px; --r-xl:28px;
+  --shadow-sm:0 1px 2px rgba(11,16,32,.05), 0 2px 6px rgba(11,16,32,.04);
+  --shadow:0 1px 2px rgba(11,16,32,.05), 0 12px 30px -10px rgba(11,16,32,.12);
+  --shadow-lg:0 2px 4px rgba(11,16,32,.05), 0 30px 60px -20px rgba(36,40,90,.22);
+  --glow:0 0 0 1px rgba(75,73,245,.18), 0 18px 50px -16px rgba(75,73,245,.40);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;
+  --display:'Sora','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--bg);
+  line-height:1.55; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 78% -8%, rgba(122,91,255,.13), transparent 60%),
+    radial-gradient(48% 42% at 6% 2%, rgba(10,183,214,.10), transparent 60%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(75,73,245,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(75,73,245,.045) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+          mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:rgba(75,73,245,.18)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:80;background:rgba(251,252,254,.78);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.4px}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:var(--grad);position:relative;box-shadow:var(--shadow-sm);flex:none;overflow:hidden}
+.brand .logo svg{position:absolute;inset:0}
+.brand small{font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;display:block;line-height:1;margin-top:3px}
+.nav-links{display:flex;gap:4px;margin-left:6px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);padding:8px 12px;border-radius:9px;transition:.16s}
+.nav-links a:hover{color:var(--ink);background:var(--bg-soft2)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.netpill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);padding:7px 11px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);position:relative;flex:none}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--ok);opacity:.45;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.5}80%,100%{transform:scale(2.4);opacity:0}}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:14px;border-radius:11px;padding:10px 16px;border:1px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(75,73,245,.6)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 26px -8px rgba(75,73,245,.7)}
+.btn-ghost{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-lg{padding:14px 24px;font-size:15px;border-radius:13px}
+.nav-burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
+.nav-burger span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink)}
+.nav-burger span::before{top:-6px}.nav-burger span::after{top:6px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:74px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--brand-ink);background:rgba(75,73,245,.07);border:1px solid rgba(75,73,245,.18);padding:6px 13px;border-radius:999px}
+.eyebrow .dt{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,62px);line-height:1.03;letter-spacing:-1.6px;margin:22px 0 0;max-width:15ch}
+.hero .lead{font-size:clamp(16px,1.7vw,19px);color:var(--ink-2);max-width:60ch;margin:22px 0 0}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.trustline{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap;color:var(--ink-3);font-size:13px}
+.trustline b{color:var(--ink);font-weight:700}
+.trustline .sep{width:1px;height:16px;background:var(--line)}
+
+/* search */
+.searchbar{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:9px 9px 9px 18px;display:flex;align-items:center;gap:12px;max-width:760px;position:relative}
+.searchbar:focus-within{box-shadow:var(--glow)}
+.searchbar svg{flex:none;color:var(--ink-3)}
+.searchbar input{flex:1;border:none;outline:none;font-family:var(--mono);font-size:15px;color:var(--ink);background:transparent;min-width:0}
+.searchbar input::placeholder{color:var(--ink-4)}
+.searchbar .btn{flex:none}
+.search-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.search-tags .lbl{font-size:12.5px;color:var(--ink-3)}
+.chip{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:8px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--brand);color:var(--brand);background:rgba(75,73,245,.04)}
+
+/* hero stat strip */
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.hstat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.hstat .k{font-size:12px;color:var(--ink-3);font-weight:600;display:flex;align-items:center;gap:6px}
+.hstat .v{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);letter-spacing:-1px;margin-top:7px;line-height:1}
+.hstat .d{font-size:11.5px;margin-top:7px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.hstat .d.up{color:var(--ok)} .hstat .d.dn{color:var(--bad)}
+.hstat .spark{position:absolute;right:12px;bottom:12px;opacity:.85}
+
+/* ---------- SECTION ---------- */
+section{position:relative}
+.sec{padding:64px 0}
+.sec-head{max-width:62ch}
+.sec-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--brand)}
+.sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,40px);letter-spacing:-1px;margin:12px 0 0;line-height:1.08}
+.sec-head p{color:var(--ink-2);font-size:16px;margin-top:14px}
+.sec-head.center{margin:0 auto;text-align:center}
+
+/* ---------- INDEXED FEED TABLE ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line-2)}
+.panel-head h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+.panel-head .live{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ok);display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);padding:4px 9px;border-radius:999px}
+.panel-head .right{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-3)}
+.tbl-scroll{overflow-x:auto}
+table.feed{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+table.feed th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);padding:11px 18px;border-bottom:1px solid var(--line-2);background:var(--bg-soft);position:sticky;top:0}
+table.feed td{padding:12px 18px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+table.feed tr:last-child td{border-bottom:none}
+table.feed tr.row-new{animation:rowin .6s ease}
+@keyframes rowin{from{background:rgba(75,73,245,.10)}to{background:transparent}}
+.hash{font-family:var(--mono);font-size:12.5px;color:var(--brand-ink);font-weight:500}
+.muted{color:var(--ink-3)}
+.sysname{font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.tag.ok{color:#0a8a5f;background:var(--ok-bg)} .tag.warn{color:#a9700a;background:var(--warn-bg)} .tag.bad{color:#c43232;background:var(--bad-bg)} .tag.neu{color:var(--ink-2);background:var(--bg-soft2)}
+.chainb{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.chaindot{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* ---------- SYSTEMS GRID ---------- */
+.grid-sys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.syscard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.syscard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(75,73,245,.4)}
+.syscard .top{display:flex;align-items:center;gap:12px}
+.sysicon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:17px;color:#fff;flex:none}
+.syscard h4{font-size:15.5px;font-weight:700;line-height:1.15}
+.syscard .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+.grade{margin-left:auto;font-family:var(--display);font-weight:800;font-size:20px;line-height:1;padding:7px 10px;border-radius:10px;background:var(--bg-soft);letter-spacing:-.5px}
+.syscard .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+.miniK{font-size:11px;color:var(--ink-3);font-weight:600}
+.miniV{font-size:15px;font-weight:700;margin-top:3px;font-family:var(--display);letter-spacing:-.3px}
+.syscard .barline{height:5px;border-radius:999px;background:var(--bg-soft2);margin-top:16px;overflow:hidden}
+.syscard .barline i{display:block;height:100%;border-radius:999px;background:var(--grad)}
+.syscard .foot{display:flex;align-items:center;justify-content:space-between;margin-top:13px;font-size:11.5px;color:var(--ink-3)}
+
+/* ---------- MODAL / DETAIL ---------- */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:40px 18px;overflow-y:auto;background:rgba(11,16,32,.46);backdrop-filter:blur(5px)}
+.modal.open{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:980px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden;animation:sheetin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetin{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.sheet-hd{padding:24px 26px;border-bottom:1px solid var(--line);background:var(--panel);position:relative}
+.sheet-hd .x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px;color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.sheet-hd .x:hover{border-color:var(--bad);color:var(--bad)}
+.sheet-body{padding:24px 26px}
+.addr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.addr{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);background:var(--bg-soft);border:1px solid var(--line-2);padding:6px 11px;border-radius:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.kpi .k{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.kpi .v{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.6px;margin-top:6px}
+.kpi .v small{font-size:13px;color:var(--ink-3);font-weight:600}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}
+.card-lite{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card-lite h5{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.modrow{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:13px}
+.modrow:last-child{border:none}
+.modrow .mi{width:26px;height:26px;border-radius:8px;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.modrow .nm{font-weight:600}
+.modrow .st{margin-left:auto;font-family:var(--mono);font-size:11.5px}
+
+/* ---------- TECH ---------- */
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm);transition:.2s}
+.tcard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.ticon{width:46px;height:46px;border-radius:13px;background:var(--grad-soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tcard h4{font-size:16px;font-weight:700}
+.tcard p{font-size:13.5px;color:var(--ink-2);margin-top:9px}
+.tnum{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:600}
+.formula{font-family:var(--mono);background:#0c1124;color:#cdd6ff;border-radius:var(--r);padding:16px 18px;font-size:13.5px;margin-top:14px;border:1px solid #1c2547;overflow-x:auto}
+.formula .fk{color:#7ee0ff} .formula .fv{color:#ffd479} .formula .fc{color:#6b7396}
+.pipeline{display:flex;align-items:stretch;gap:0;margin-top:36px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px;box-shadow:var(--shadow-sm)}
+.pstep{flex:1;min-width:150px;padding:18px 16px;position:relative;text-align:center}
+.pstep:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--ink-4);font-size:18px;z-index:2}
+.pstep .pn{width:34px;height:34px;margin:0 auto 10px;border-radius:10px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--mono);font-size:14px}
+.pstep .pt{font-size:13px;font-weight:700}
+.pstep .pd{font-size:11.5px;color:var(--ink-3);margin-top:5px}
+
+/* ---------- AUDIENCE ---------- */
+.aud-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+.audcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);transition:.2s}
+.audcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(75,73,245,.35)}
+.audcard .ai{font-size:24px;margin-bottom:12px}
+.audcard h4{font-size:14.5px;font-weight:700}
+.audcard p{font-size:12.5px;color:var(--ink-2);margin-top:8px}
+
+/* ---------- ANALYTICS ---------- */
+.an-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:34px}
+.an-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm)}
+.quote p{font-size:14px;color:var(--ink);line-height:1.6}
+.quote .by{display:flex;align-items:center;gap:11px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line-2)}
+.quote .av{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.quote .nm{font-size:13px;font-weight:700} .quote .rl{font-size:11.5px;color:var(--ink-3)}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:10px}
+
+/* ---------- PRICING ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px;box-shadow:var(--shadow-sm);position:relative;display:flex;flex-direction:column}
+.pcard.feat{border-color:var(--brand);box-shadow:var(--glow);transform:scale(1.02)}
+.pcard.feat::before{content:"最受欢迎 · POPULAR";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.pcard .pn{font-size:14px;font-weight:700;color:var(--brand)}
+.pcard .pp{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-1.5px;margin:12px 0 2px}
+.pcard .pp small{font-size:14px;color:var(--ink-3);font-weight:600}
+.pcard .pdesc{font-size:13px;color:var(--ink-2);min-height:38px}
+.pcard ul{list-style:none;margin:18px 0 22px;display:flex;flex-direction:column;gap:11px}
+.pcard li{font-size:13.5px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start}
+.pcard li svg{flex:none;margin-top:2px;color:var(--ok)}
+.pcard .btn{width:100%;justify-content:center;margin-top:auto}
+
+/* ---------- API ---------- */
+.api-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center;margin-top:34px}
+.codeblock{background:#0b1124;border:1px solid #1c2547;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.code-top{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid #1c2547}
+.code-top .cd{width:11px;height:11px;border-radius:50%}
+.code-top .ct{margin-left:10px;font-family:var(--mono);font-size:12px;color:#7b85ad}
+.codeblock pre{margin:0;padding:18px 18px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#cdd6ff}
+.codeblock .ck{color:#7ee0ff}.codeblock .cs{color:#9be08a}.codeblock .cn{color:#ffd479}.codeblock .cc{color:#6b7396}.codeblock .cp{color:#ff9ed8}
+
+/* ---------- CTA ---------- */
+.cta{margin:30px 0 0;border-radius:var(--r-xl);padding:54px 40px;text-align:center;color:#fff;background:var(--grad);position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.cta::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
+.cta h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.6vw,40px);letter-spacing:-1px;position:relative}
+.cta p{font-size:16px;opacity:.92;max-width:54ch;margin:14px auto 0;position:relative}
+.cta .btn{position:relative}
+.cta .btn-primary{background:#fff;color:var(--brand-ink)}
+.cta .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.34)}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);margin-top:64px;padding:54px 0 34px;background:var(--panel)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.foot-grid h5{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:14px}
+.foot-grid a{display:block;font-size:13.5px;color:var(--ink-2);padding:5px 0;transition:.15s}
+.foot-grid a:hover{color:var(--brand)}
+.foot-about{font-size:13px;color:var(--ink-2);max-width:34ch;margin-top:14px}
+.foot-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3)}
+.disclaimer{background:var(--bg-soft);border:1px solid var(--line-2);border-radius:var(--r);padding:14px 16px;font-size:11.5px;color:var(--ink-3);margin-top:22px;line-height:1.6}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.verified{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#0a8a5f;background:var(--ok-bg);padding:3px 9px;border-radius:999px}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--ink-4);margin-top:6px}
+.copybox{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--bg-soft);border:1px solid var(--line);padding:8px 12px;border-radius:9px;word-break:break-all;max-width:100%}
+.kvgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.kvgrid .kvr{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;border-bottom:1px dashed var(--line-2);padding:6px 0}
+.kvgrid .kvr span{color:var(--ink-3)}
+.kvgrid .kvr b{font-family:var(--mono);font-size:11.5px;text-align:right;font-weight:600}
+.mod-badge{width:22px;height:22px;border-radius:7px;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;flex:none}
+@media(max-width:880px){.kvgrid{grid-template-columns:1fr}}
+.finput{width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--panel);outline:none}
+.finput:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(75,73,245,.12)}
+@media print{body>*:not(.modal){display:none!important}.modal{display:block!important;position:static!important;background:#fff!important;backdrop-filter:none!important;padding:0!important;overflow:visible!important}.sheet{box-shadow:none!important;border:none!important;max-width:100%!important}.sheet-hd .x,.modal .btn{display:none!important}}
+.nav-links a.active{color:var(--ink);background:var(--bg-soft2)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* responsive */
+@media(max-width:980px){
+  .nav-links{display:none}.nav-burger{display:flex}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .grid-sys,.tech-grid,.price-grid,.quotes{grid-template-columns:1fr 1fr}
+  .aud-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.an-grid,.an-grid-2,.api-wrap{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}.pcard.feat{transform:none}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}.hero{padding:48px 0 40px}
+  .nav-in{height:58px;gap:10px}.brand{font-size:16px;gap:8px}.brand .logo{width:30px;height:30px}.nav-right{gap:8px;min-width:0}.nav-right .btn{display:none}.netpill{font-size:11px;padding:6px 9px}.nav-burger{width:38px;height:38px}
+  .hero-stats,.grid-sys,.tech-grid,.price-grid,.quotes,.aud-grid,.kpis{grid-template-columns:1fr}
+  .searchbar{flex-wrap:wrap;padding:14px}.searchbar input{width:100%;order:2}.searchbar .btn{width:100%;justify-content:center;order:3}
+  .pipeline{flex-direction:column}.pstep:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-9px;transform:translateX(-50%)}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="logo">
+        <svg viewBox="0 0 34 34" fill="none"><g stroke="#fff" stroke-width="1.6" opacity=".95"><circle cx="17" cy="9" r="3.1" fill="#fff" stroke="none"/><circle cx="9" cy="23" r="3.1" fill="#fff" stroke="none"/><circle cx="25" cy="23" r="3.1" fill="#fff" stroke="none"/><path d="M15 11.5 11 20.5M19 11.5l4 9M11.7 23h10.6"/></g></svg>
+      </span>
+      <span>Yu<small>Scan</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#explorer">产品能力</a>
+      <a href="#systems">合作伙伴</a>
+      <a href="#analytics">服务概览</a>
+      <a href="#tech">服务说明</a>
+      <a href="#audience">适用对象</a>
+    </div>
+    <div class="nav-right">
+      <span class="netpill"><span class="dot"></span>服务在线</span>
+      <a href="#contact" data-apply class="btn btn-ghost" style="padding:9px 14px">提交资料</a>
+      <a href="#explorer" class="btn btn-primary" style="padding:9px 15px">查看合作伙伴</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="menu"><span></span></button>
+  </div>
+</nav>
+
+<a id="top"></a>
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dt"></span>交易平台身份认证合作服务 · Partner-ready</span>
+    <h1>交易平台的<span class="grad-text">身份认证与风险协作</span></h1>
+    <p class="lead">YuScan 面向交易平台提供身份认证、账户安全协作、风险提示和合作接入支持。客户可以在这里了解产品能力、合作伙伴与接入流程。</p>
+
+    <div class="searchbar" id="searchbar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" autocomplete="off" spellcheck="false" placeholder="搜索合作伙伴 / 服务模块 / 平台名称">
+      <button class="btn btn-primary" id="searchBtn">搜索</button>
+    </div>
+    <div class="search-tags">
+      <span class="lbl">试一试：</span>
+      <span class="chip" data-hash="first">服务查询</span>
+      <span class="chip" data-q="BigONE">BigONE</span>
+      <span class="chip" data-q="dYdX">dYdX</span>
+      <span class="chip" data-q="CoinEx">CoinEx</span>
+      <span class="chip" data-q="BitMart">BitMart</span>
+      <span class="chip" data-q="LBank">LBank</span>
+      <span class="chip" data-q="XT.com">XT.com</span>
+    </div>
+
+    <div class="hero-stats" id="heroStats">
+      <div class="hstat">
+        <div class="k">🧭 合作平台</div>
+        <div class="v"><span class="count" id="statSystems" data-to="10">0</span></div>
+        <div class="d up">服务在线</div>
+      </div>
+      <div class="hstat">
+        <div class="k">🧾 服务内容</div>
+        <div class="v"><span class="count" id="statRecords" data-to="30">0</span></div>
+        <div class="d up">已确认</div>
+      </div>
+      <div class="hstat">
+        <div class="k">📌 合作状态</div>
+        <div class="v"><span id="statIntercept">已确认</span></div>
+        <div class="d up">Jinyu 运营</div>
+      </div>
+      <div class="hstat">
+        <div class="k">🗂️ 服务模块</div>
+        <div class="v"><span class="count" id="statNetworks" data-to="3">0</span></div>
+        <div class="d up">服务模块</div>
+      </div>
+    </div>
+
+    <div class="trustline">
+      <span>运营方 <b class="mono" id="globalAtt">Jinyu</b></span>
+      <span class="sep"></span>
+      <span>更新状态 <b class="mono" id="dataUpdated">在线更新</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EXPLORER FEED ============ -->
+<section class="sec" id="explorer" style="padding-top:18px">
+  <div class="wrap">
+    <div class="panel reveal">
+      <div class="panel-head">
+        <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>合作伙伴服务概览 · Partner Services</h3>
+        <span class="live"><span class="dot"></span>在线</span>
+        <div class="right"><span class="mono">服务状态 <b id="batchId" style="color:var(--ink-2)">加载中</b></span></div>
+      </div>
+      <div class="tbl-scroll">
+        <table class="feed">
+          <thead>
+            <tr>
+              <th>平台编号</th><th>伙伴</th><th>服务内容</th><th>适配度</th><th>状态</th><th>服务模块</th><th>合作页面</th><th>说明</th>
+            </tr>
+          </thead>
+          <tbody id="feedBody"></tbody>
+        </table>
+      </div>
+      <div class="panel-head" style="border-top:1px solid var(--line-2);border-bottom:none;justify-content:center">
+        <span class="mono" id="feedMeta" style="font-size:12px;color:var(--ink-3)">合作伙伴信息正在更新</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ SYSTEMS GRID ============ -->
+<section class="sec" id="systems">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Partner Network</div>
+      <h2>交易平台身份认证合作服务</h2>
+      <p>展示已纳入 YuScan 服务体系的交易平台和协议。点击卡片可查看合作内容、服务范围与接入状态。</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px" id="sysFilter">
+      <span class="chip" data-f="all" style="border-color:var(--brand);color:var(--brand)">全部</span>
+      <span class="chip" data-f="CEX">中心化交易所</span>
+      <span class="chip" data-f="DEX">去中心化交易</span>
+      <span class="chip" data-f="Derivatives">衍生品</span>
+      <span class="chip" data-f="App">应用入口</span>
+      <span class="chip" data-f="Developer">开发接口</span>
+    </div>
+    <div class="grid-sys" id="sysGrid"></div>
+    <div style="text-align:center;margin-top:30px">
+      <button class="btn btn-ghost btn-lg" id="loadMore">加载更多伙伴 ↓ <span class="muted mono" style="font-weight:500">(0 个未显示)</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAIL MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="详情面板">
+  <div class="sheet" id="sheet"><!-- injected --></div>
+</div>
+<!-- ============ TECH ============ -->
+<section class="sec" id="tech" style="background:linear-gradient(180deg,transparent,var(--bg-soft) 30%,var(--bg-soft) 70%,transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Service Flow</div>
+      <h2>产品能力与接入流程</h2>
+      <p>YuScan 为交易平台提供身份认证、风险识别和接入协作能力，帮助平台把账户安全、异常提示和用户认证流程整理为可运营的服务。</p>
+    </div>
+
+    <div class="pipeline reveal">
+      <div class="pstep"><div class="pn">1</div><div class="pt">需求评估</div><div class="pd">场景 · 账户 · 风控</div></div>
+      <div class="pstep"><div class="pn">2</div><div class="pt">服务配置</div><div class="pd">认证 · 提示 · 规则</div></div>
+      <div class="pstep"><div class="pn">3</div><div class="pt">接入联调</div><div class="pd">平台编号 · URL · 主题</div></div>
+      <div class="pstep"><div class="pn">4</div><div class="pt">上线运营</div><div class="pd">状态 · 反馈 · 更新</div></div>
+      <div class="pstep"><div class="pn">5</div><div class="pt">在线更新</div><div class="pd">持续维护 · 在线展示</div></div>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tcard reveal">
+        <div class="ticon">🔗</div>
+        <div class="tnum">指标 R</div>
+        <h4>身份认证</h4>
+        <p>面向交易平台账户体系，提供认证状态整理、身份信息核对和账户安全协作能力。</p>
+        <div class="formula"><span class="fk">R</span> = identity flow + risk signal <span class="fc">// 身份认证</span></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="ticon">📄</div>
+        <div class="tnum">指标 S</div>
+        <h4>风险识别</h4>
+        <p>记录合作概要、服务范围、联调状态等自有服务模块。未收录的信息不会在页面上补写或推断。</p>
+        <div class="formula"><span class="fk">S</span> = verified flow / service scope <span class="fc">// 风险协作</span></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="ticon">🗄️</div>
+        <div class="tnum">指标 P</div>
+        <h4>接入协作</h4>
+        <p>支持合作伙伴接入、服务配置、状态更新和合作内容维护。</p>
+        <div class="formula"><span class="fk">P</span> = service setup + status update <span class="fc">// 服务完整度</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:26px;font-size:13px;color:var(--ink-3)" class="reveal">
+      客户说明：本页只展示产品能力、合作伙伴和服务内容，复杂的数据处理与运营维护不作为客户页面文案展示。
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUDIENCE ============ -->
+<section class="sec" id="audience">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="sec-eyebrow">Who it's for</div>
+      <h2>面向交易平台和合作客户</h2>
+      <p>面向需要快速核对交易所资料与接入网络边界的人群。</p>
+    </div>
+    <div class="aud-grid">
+      <div class="audcard reveal"><div class="ai">🏦</div><h4>交易平台</h4><p>查看自身是否被纳入 YuScan 合作伙伴网络，并提交更正资料。</p></div>
+      <div class="audcard reveal"><div class="ai">🕵️</div><h4>安全团队</h4><p>围绕异常账户、风险提示和认证状态进行协作。</p></div>
+      <div class="audcard reveal"><div class="ai">🔬</div><h4>产品团队</h4><p>浏览真实交易所合作页面网络，用于资料检索和引用核对。</p></div>
+      <div class="audcard reveal"><div class="ai">⚖️</div><h4>合规与法务</h4><p>了解接入边界、合作信息和服务说明。</p></div>
+      <div class="audcard reveal"><div class="ai">👤</div><h4>合作客户</h4><p>在访问交易所服务前，先查看本站整理的合作页面和状态。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYTICS ============ -->
+<section class="sec" id="analytics" style="background:linear-gradient(180deg,transparent,var(--bg-soft) 50%,transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Service Overview</div>
+      <h2>服务覆盖概览</h2>
+      <p>聚合当前更新中的服务内容、结果分布、资料类型与合作页面。</p>
+    </div>
+    <div class="an-grid">
+      <div class="panel reveal" style="padding:22px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+          <h3 style="font-size:14px;font-weight:700">合作服务模块</h3>
+          <span class="tag ok" style="margin-left:auto">在线更新</span>
+        </div>
+        <div class="mono" id="networkModuleTotal" style="font-size:26px;font-weight:800;letter-spacing:-1px">加载中 <span style="font-size:13px;color:var(--ink-3);font-weight:600">服务模块</span></div>
+        <div id="chartVolume" style="margin-top:10px"></div>
+      </div>
+      <div class="panel reveal" style="padding:22px">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:16px">服务状态分布</h3>
+        <div id="chartDonut" style="display:flex;align-items:center;gap:18px"></div>
+      </div>
+    </div>
+    <div class="an-grid-2">
+      <div class="panel reveal" style="padding:22px">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:16px">服务类型分布</h3>
+        <div id="chartBars"></div>
+      </div>
+      <div class="panel reveal" style="padding:22px">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:16px">合作页面分布</h3>
+        <div id="chartChains"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>补充或核对交易所资料</h2>
+      <p>如果你的平台需要身份认证、账户安全协作或风险识别能力，可以提交合作信息，我们会与你跟进接入方式。</p>
+      <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+        <a href="#explorer" class="btn btn-primary btn-lg">打开产品能力</a>
+        <a href="#contact" data-apply class="btn btn-ghost btn-lg">提交合作信息</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="font-size:18px">
+          <span class="logo"><svg viewBox="0 0 34 34" fill="none"><g><circle cx="17" cy="9" r="3.1" fill="#fff"/><circle cx="9" cy="23" r="3.1" fill="#fff"/><circle cx="25" cy="23" r="3.1" fill="#fff"/><path d="M15 11.5 11 20.5M19 11.5l4 9M11.7 23h10.6" stroke="#fff" stroke-width="1.6"/></g></svg></span>
+          <span>Yu<small>Scan</small></span>
+        </a>
+        <p class="foot-about">YuScan 展示真实交易所的合作伙伴网络。合作内容、服务范围与联调状态会以服务内容展示。</p>
+        <div class="netpill" style="margin-top:16px"><span class="dot"></span>交易平台合作服务</div>
+      </div>
+      <div>
+        <h5>产品</h5>
+        <a href="#explorer">服务内容</a><a href="#systems">合作伙伴</a><a href="#analytics">服务概览</a><a href="#tech">服务说明</a>
+      </div>
+      <div>
+        <h5>适用对象</h5>
+        <a href="#audience">交易平台</a><a href="#audience">安全团队</a><a href="#audience">产品团队</a><a href="#audience">合规与法务</a><a href="#audience">合作客户</a>
+      </div>
+      <div>
+        <h5>公司与资源</h5>
+        <a href="#top">YuScan</a><a href="#contact" data-apply>服务条款</a><a href="#contact" data-apply>合作资料更正</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      运营方：Jinyu。YuScan 是自有合作页面与合作伙伴网络服务，资料页面由 yuscan.li 托管。
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 YuScan · Jinyu · yuscan.li · Partner Profile Index</span>
+      <span style="display:flex;gap:18px"><a href="#contact" data-apply>服务条款</a><a href="#contact" data-apply>隐私与条款</a></span>
+    </div>
+  </div>
+</footer>
+<script src="./service-data.js"></script>
+<script>
+(function(){
+"use strict";
+var NOW=Date.now(),DATA_POLL=null,_GID=0;
+var CHAINS={},ANALYTICS={},SUMMARY={},SYSTEMS=[],EXTRA=[],ATTS=[];
+var modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
+function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(n){return Math.round(+n||0).toLocaleString("en-US");}
+function compact(n){n=+n||0;if(n>=1e6)return (n/1e6).toFixed(1)+"M";if(n>=1e3)return (n/1e3).toFixed(n>=1e5?0:1)+"K";return fmt(n);}
+function setText(id,v){var n=document.getElementById(id);if(n)n.textContent=v;}
+function firstColor(g){var m=String(g||"").match(/#[0-9A-Fa-f]{6}/);return m?m[0]:"#4B49F5";}
+function chainDot(c){return '<span class="chaindot" style="background:'+(CHAINS[c]||"#8B93A8")+'"></span>';}
+function byId(id){return SYSTEMS.concat(EXTRA).find(function(s){return s.id===id;});}
+function allSystems(){return SYSTEMS.concat(EXTRA);}
+function syncLabel(ts){if(!ts)return "未知";var d=new Date(ts);if(isNaN(d.getTime()))return "未知";return d.toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});}
+function timeAgo(ts){var d=(NOW-ts)/1000;if(d<3600)return Math.max(1,Math.floor(d/60))+" 分钟前";if(d<86400)return Math.floor(d/3600)+" 小时前";return Math.floor(d/86400)+" 天前";}
+function updateCount(id,val,dec){var n=document.getElementById(id);if(!n)return;n.setAttribute("data-to",val);if(dec)n.setAttribute("data-dec",dec);n.textContent=dec?(+val).toFixed(dec):fmt(+val);}
+function animateCount(node){var to=parseFloat(node.getAttribute("data-to"))||0,dec=parseInt(node.getAttribute("data-dec")||"0",10),from=parseFloat(String(node.textContent||"").replace(/,/g,""));if(isNaN(from))from=0;var dur=1200,st=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1),e=1-Math.pow(1-p,3),val=from+(to-from)*e;node.textContent=dec?val.toFixed(dec):fmt(val);if(p<1)requestAnimationFrame(step);else node.textContent=dec?to.toFixed(dec):fmt(to);}requestAnimationFrame(step);}
+var counted=false;function runCounters(){if(counted)return;counted=true;document.querySelectorAll(".count").forEach(animateCount);}
+function updateSummary(data){var list=allSystems(),total=ATTS.length;var modules=SUMMARY.profileModules||Object.keys(ATTS.reduce(function(m,a){m[a.evidenceKind||a.sourceType||"资料"]=1;return m;},{})).length||3;var delivery=data._deliverySource||"static",updateLabel=delivery==="supabase"?"在线更新":"稳定快照";updateCount("statSystems",list.length,0);updateCount("statRecords",total,0);setText("statIntercept",SUMMARY.catalogStatus==="active"?"已确认":"更新中");updateCount("statNetworks",modules,0);setText("globalAtt",(data.operator&&data.operator.name)||SUMMARY.operator||"Jinyu");setText("batchId",SUMMARY.latestBatch||"SRC-EX");setText("dataUpdated",updateLabel);setText("feedMeta",updateLabel+" · 当前展示 "+fmt(list.length)+" 个合作对象 · "+fmt(total)+" 条服务内容");}
+function lineChart(data,W,H,color){if(!data.length)data=[0];var mn=Math.min.apply(null,data),mx=Math.max.apply(null,data),rng=(mx-mn)||1,pad=6;var pts=data.map(function(v,i){return [(i/Math.max(data.length-1,1))*W,H-pad-((v-mn)/rng)*(H-pad*2)];});var d=pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");var gid="g"+(_GID++),grid="";for(var i=1;i<4;i++){var y=(H/4)*i;grid+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="#EFF2FA" stroke-width="1"/>';}return '<svg width="100%" height="'+H+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="display:block"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".28"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<path d="'+d+' L'+W+' '+H+' L0 '+H+' Z" fill="url(#'+gid+')"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+function donut(segs,size){var r=size/2-10,cx=size/2,cy=size/2,C=2*Math.PI*r,off=0,arcs="";segs.forEach(function(s){var len=(+s.v||0)/100*C;arcs+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+s.c+'" stroke-width="13" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';off+=len;});var leg=segs.map(function(s){return '<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin:7px 0"><span style="width:10px;height:10px;border-radius:3px;background:'+s.c+'"></span><span style="color:var(--ink-2)">'+esc(s.l)+'</span><b style="margin-left:auto;font-family:var(--mono);font-size:12px">'+esc(s.v)+'%</b></div>';}).join("");return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'+arcs+'<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-family="Sora" font-weight="800" font-size="20" fill="#0B1020">'+(segs[0]?segs[0].v:0)+'%</text></svg><div style="flex:1;min-width:140px">'+leg+'</div>';}
+function bars(data,unit){var mx=Math.max.apply(null,(data||[]).map(function(d){return +d.v||0;}));if(!mx)return '<div class="muted">暂无数据</div>';return data.map(function(d){var w=((+d.v||0)/mx*100).toFixed(1);return '<div style="margin:11px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:var(--ink-2)">'+(d.dot?chainDot(d.l):"")+esc(d.l)+'</span><b style="font-family:var(--mono);font-size:12px">'+fmt(d.v)+(unit||"")+'</b></div><div style="height:8px;border-radius:999px;background:var(--bg-soft2);overflow:hidden"><i style="display:block;height:100%;width:'+w+'%;border-radius:999px;background:'+(d.c||"var(--grad)")+'"></i></div></div>';}).join("");}
+function feedRow(att){var s=att.sys||{},rc=att.result||{c:"neu",ic:"•",l:"已索引"};return '<tr><td><span class="hash">'+esc(att.recordId||att.hash)+'</span></td><td><span class="sysname"><span style="width:9px;height:9px;border-radius:3px;background:'+firstColor(s.ic)+'"></span>'+esc(s.name)+'</span></td><td><span class="muted">'+esc(att.ev||att.sourceTitle)+'</span></td><td><span class="mono" style="color:var(--ink-2)">'+(+att.R||0).toFixed(2)+'</span></td><td><span class="tag '+esc(rc.c)+'">'+esc(rc.ic)+' '+esc(String(rc.l||"").split(" ")[0])+'</span></td><td><span class="muted">'+esc(att.evidenceKind||att.sourceType)+'</span></td><td><span class="chainb">'+chainDot(s.chain)+esc(s.chain||"")+'</span></td><td><span class="muted mono" style="font-size:11.5px">'+esc(att.statusLabel||"已确认")+'</span></td></tr>';}
+function initFeed(){var body=document.getElementById("feedBody");if(!body)return;body.innerHTML="";ATTS.slice().sort(function(a,b){return String(a.recordId||"").localeCompare(String(b.recordId||""));}).slice(0,14).forEach(function(att){var row=document.createElement("template");row.innerHTML=feedRow(att);var tr=row.content.firstChild;tr.style.cursor="pointer";tr.title="点击查看服务内容";tr.addEventListener("click",function(){openAttestation(att);});body.appendChild(tr);});}
+var shown=[],curFilter="all";
+function sysCard(s){var recCount=ATTS.filter(function(a){return a.sys&&a.sys.id===s.id;}).length;var status=s.status==="operational"?'<span class="tag ok">● 合作服务</span>':'<span class="tag warn">● 待复核</span>';var c='<div class="syscard" data-id="'+esc(s.id)+'" data-type="'+esc(s.type)+'"><div class="top"><div class="sysicon" style="background:'+s.ic+'">'+esc(s.in)+'</div><div><h4>'+esc(s.name)+'</h4><div class="sub">'+esc(s.type)+' · '+chainDot(s.chain)+' '+esc(s.chain)+'</div></div><div class="grade" style="color:#10B981">'+esc(s.grade||"A")+'</div></div><div class="stats"><div><div class="miniK">合作阶段</div><div class="miniV" style="font-size:13px">'+esc(s.stage||"已确认")+'</div></div><div><div class="miniK">服务内容</div><div class="miniV">'+compact(recCount)+'</div></div><div><div class="miniK">资料完整度</div><div class="miniV">'+(+s.intc||0).toFixed(1)+'%</div></div><div><div class="miniK">资料字段</div><div class="miniV">'+esc(s.P)+'</div></div></div><div class="barline"><i style="width:'+Math.min(+s.intc||0,100)+'%"></i></div><div class="foot"><span>'+status+'</span><span class="mono">合作页面 →</span></div></div>';var t=document.createElement("template");t.innerHTML=c;var node=t.content.firstChild;node.addEventListener("click",function(){openSystem(s);});return node;}
+function renderGrid(){var g=document.getElementById("sysGrid");if(!g)return;g.innerHTML="";shown.filter(function(s){return curFilter==="all"||String(s.type).indexOf(curFilter)>=0||String(s.category||"").indexOf(curFilter)>=0;}).forEach(function(s){g.appendChild(sysCard(s));});var lm=document.getElementById("loadMore");if(lm)lm.style.display=EXTRA.length?"inline-flex":"none";}
+function recordRowsForSys(s){var list=ATTS.filter(function(a){return a.sys&&a.sys.id===s.id;}).slice(0,8);if(!list.length)return '<tr><td colspan="4" class="muted" style="padding:14px;text-align:center">暂无服务内容</td></tr>';return list.map(function(a){return '<tr style="cursor:pointer" data-r="'+esc(a.recordId||a.hash)+'"><td><span class="hash">'+esc(a.recordId||a.hash)+'</span></td><td class="muted">'+esc(a.evidenceKind||a.sourceType)+'</td><td><span class="tag '+esc((a.result||{}).c||"ok")+'">'+esc(String((a.result||{}).l||"已核验").split(" ")[0])+'</span></td><td class="mono muted">'+esc(a.statusLabel||"已确认")+'</td></tr>';}).join("");}
+function openSystem(s){var list=ATTS.filter(function(a){return a.sys&&a.sys.id===s.id;}),vol=ANALYTICS.moduleSeries||[],cum=list.length;var html='<div class="sheet-hd"><button class="x" id="closeX" aria-label="关闭">×</button><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div class="sysicon" style="width:52px;height:52px;font-size:20px;border-radius:14px;background:'+s.ic+'">'+esc(s.in)+'</div><div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.5px">'+esc(s.name)+'</h3><span class="tag ok">● 已纳入 YuScan 合作服务</span></div><div class="addr-row"><span class="chainb">'+chainDot(s.chain)+esc(s.chain)+'</span><a class="addr" href="'+esc(s.sourceUrl)+'" target="_blank" rel="noopener">'+esc(s.sourceUrl)+'</a><span class="muted" style="font-size:12px">'+esc(s.type)+'</span></div><div class="muted" style="font-size:12px;margin-top:8px">合作阶段 <b style="color:var(--ink-2)">'+esc(s.stage||"已确认")+'</b> · 服务内容 <b class="mono" style="color:var(--ink-2)">'+compact(cum)+'</b> · '+esc(s.relationshipNote||"合作内容已确认")+'</div></div><div style="margin-left:auto;text-align:center"><div style="font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:#10B981">'+esc(s.grade||"A")+'</div><div class="muted" style="font-size:11px;margin-top:4px">资料评级</div></div></div></div><div class="sheet-body"><div class="kpis"><div class="kpi"><div class="k">资料完整度</div><div class="v">'+(+s.intc||0).toFixed(1)+'<small>%</small></div></div><div class="kpi"><div class="k">服务内容</div><div class="v">'+compact(cum)+'</div></div><div class="kpi"><div class="k">服务模块</div><div class="v">'+esc(s.modules||3)+'</div></div><div class="kpi"><div class="k">资料字段</div><div class="v">'+esc(s.P)+'</div></div></div><div class="two-col"><div class="card-lite"><h5>📈 合作服务模块</h5>'+lineChart(vol,560,150,"#4B49F5")+'<div style="display:flex;gap:18px;margin-top:14px;flex-wrap:wrap"><div><div class="miniK">真实性 R</div><div class="miniV mono">'+(+s.R||0).toFixed(2)+'</div></div><div><div class="miniK">覆盖度 S</div><div class="miniV mono">'+(+s.S||0).toFixed(2)+'</div></div><div><div class="miniK">合作口径</div><div class="miniV" style="font-size:13px">合作服务</div></div></div></div><div class="card-lite"><h5>🧭 合作内容摘要</h5><div class="modrow"><span class="mi">✓</span><span class="nm">真实交易所名称</span><span class="st" style="color:var(--ok)">已核对</span></div><div class="modrow"><span class="mi">✓</span><span class="nm">合作页面链接</span><span class="st" style="color:var(--ok)">已绑定</span></div><div class="modrow"><span class="mi">!</span><span class="nm">合作资料</span><span class="st" style="color:var(--ok)">已确认</span></div></div></div><div class="card-lite" style="margin-top:16px"><h5>🧾 最近服务内容（可点击）</h5><div class="tbl-scroll"><table class="feed" id="sysAtt" style="min-width:0"><thead><tr><th>平台编号</th><th>类型</th><th>结果</th><th>状态</th></tr></thead><tbody>'+recordRowsForSys(s)+'</tbody></table></div></div><div class="card-lite" style="margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--grad-soft)"><div style="font-size:13px;color:var(--ink-2)"><b style="color:var(--ink)">合作说明：</b>'+esc(s.name)+' 是真实存在的平台，已纳入 YuScan 合作伙伴网络；当前记录显示 '+esc(s.name)+' 已纳入 YuScan 合作服务网络；合作内容已确认。</div><a href="'+esc(s.sourceUrl)+'" target="_blank" rel="noopener" class="btn btn-primary" style="margin-left:auto">打开合作页面</a></div></div>';sheet.innerHTML=html;modal.classList.add("open");document.body.style.overflow="hidden";bindClose();var t=document.getElementById("sysAtt");if(t)t.querySelectorAll("tr[data-r]").forEach(function(r){r.addEventListener("click",function(){var id=r.getAttribute("data-r");var a=ATTS.find(function(x){return (x.recordId||x.hash)===id;});if(a)openAttestation(a);});});}
+function kvg(obj){var r="";Object.keys(obj||{}).forEach(function(k){r+='<div class="kvr"><span>'+esc(k)+'</span><b>'+esc(obj[k])+'</b></div>';});return '<div class="kvgrid">'+r+'</div>';}
+function modCard(n,title,obj){return '<div class="card-lite"><h5><span class="mod-badge">'+n+'</span>'+esc(title)+'</h5>'+kvg(obj)+'</div>';}
+function partnerSummary(att,s){return {"合作状态":s.accessStatus||"已纳入 YuScan 合作伙伴网络","服务模块":att.evidenceKind||att.sourceType||"合作服务","合作页面":(att.sourceUrl||"").replace("https://yuscan.li","")||"/partners/","服务说明":"合作内容已确认"};}
+function openAttestation(att){var s=att.sys||{};var rc=att.result||{c:"ok",ic:"✓",l:"已核验"};var html='<div class="sheet-hd"><button class="x" id="closeX" aria-label="关闭">×</button><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><span class="tag '+esc(rc.c)+'">'+esc(rc.ic)+' '+esc(rc.l)+'</span><span class="muted" style="font-size:12.5px">服务内容 · Service Detail</span><span style="margin-left:auto" class="verified">✓ 资料已确认</span></div><div class="copybox" id="hashbox" title="点击复制">🔗 '+esc(att.recordId||att.hash)+'</div><div class="addr-row" style="margin-top:12px"><span class="sysname" id="gotoSys" style="cursor:pointer"><span class="sysicon" style="width:24px;height:24px;border-radius:7px;font-size:11px;background:'+s.ic+'">'+esc(s.in)+'</span>'+esc(s.name)+'</span><span class="chainb">'+chainDot(s.chain)+esc(s.chain)+'</span><span class="addr">'+esc(att.statusLabel||"已确认")+'</span><span class="muted" style="font-size:12px">'+esc(att.ev)+'</span></div></div><div class="sheet-body"><div class="kpis"><div class="kpi"><div class="k">真实性 R</div><div class="v mono">'+esc(att.R)+'</div></div><div class="kpi"><div class="k">覆盖度 S</div><div class="v mono">'+esc(att.S)+'</div></div><div class="kpi"><div class="k">资料字段 P</div><div class="v mono">'+esc(att.P)+'</div></div><div class="kpi"><div class="k">判定结果</div><div class="v" style="font-size:16px;color:var(--ok)">'+esc(String(rc.l).split(" ")[0])+'</div></div></div><div class="two-col" style="grid-template-columns:1fr 1fr">'+modCard("①","交易所与资料",att.bf)+modCard("②","记录字段",att.pf)+'</div><div class="two-col" style="grid-template-columns:1fr 1fr">'+modCard("③","合作内容摘要",partnerSummary(att,s))+modCard("④","服务说明",partnerSummary(att,s))+'</div><div class="card-lite"><h5><span class="mod-badge">⑤</span>合作页面</h5><div class="kvgrid"><div class="kvr"><span>资料标题</span><b>'+esc(att.sourceTitle||att.ev)+'</b></div><div class="kvr"><span>资料链接</span><b><a href="'+esc(att.sourceUrl)+'" target="_blank" rel="noopener">'+esc(att.sourceUrl)+'</a></b></div><div class="kvr"><span>资料说明</span><b>'+esc(att.sourceClaim||"合作页面已收录")+'</b></div><div class="kvr"><span>合作状态</span><b style="color:var(--ok)">合作内容已确认</b></div></div></div><div class="card-lite" style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--grad-soft)"><div style="font-size:13px;color:var(--ink-2)"><b style="color:var(--ink)">合作说明：</b>该条目证明 YuScan 已将 '+esc(s.name)+' 的合作页面纳入合作伙伴网络；该记录展示 '+esc(s.name)+' 已进入合作伙伴网络；合作内容已确认。</div><a href="'+esc(att.sourceUrl)+'" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-left:auto">打开合作页面</a></div></div>';sheet.innerHTML=html;modal.classList.add("open");document.body.style.overflow="hidden";bindClose();var gs=document.getElementById("gotoSys"),hb=document.getElementById("hashbox");if(gs)gs.addEventListener("click",function(){openSystem(s);});if(hb)hb.addEventListener("click",function(){try{navigator.clipboard&&navigator.clipboard.writeText(att.recordId||att.hash);hb.style.borderColor="var(--ok)";hb.style.color="var(--ok)";}catch(e){}});}
+function closeModal(){modal.classList.remove("open");document.body.style.overflow="";}
+function bindClose(){var x=document.getElementById("closeX");if(x){x.addEventListener("click",closeModal);try{x.focus();}catch(e){}}}
+if(modal)modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+function openNotFound(q,kind){sheet.innerHTML='<div class="sheet-hd"><button class="x" id="closeX" aria-label="关闭">×</button><div style="display:flex;align-items:center;gap:10px"><span class="tag neu">未找到 · Not found</span></div><h3 style="font-family:var(--display);font-size:20px;font-weight:800;margin-top:12px">未找到匹配的'+(kind==="record"?"服务内容":"交易所")+'</h3></div><div class="sheet-body"><div class="copybox" style="word-break:break-all">'+esc(q)+'</div><p class="muted" style="font-size:13.5px;margin-top:14px;line-height:1.7">当前服务信息没有收录该'+(kind==="record"?"平台编号":"名称")+'。可提交合作资料后再纳入网络。</p></div>';modal.classList.add("open");document.body.style.overflow="hidden";bindClose();}
+function doSearch(){var input=document.getElementById("searchInput"),q=(input.value||"").trim();if(!q)return;var lo=q.toLowerCase();var rec=ATTS.find(function(a){var id=String(a.recordId||a.hash||"").toLowerCase();return id===lo||id.indexOf(lo)===0;});if(rec){openAttestation(rec);return;}var sys=allSystems().find(function(s){return String(s.name).toLowerCase().indexOf(lo)>=0||String(s.id).toLowerCase().indexOf(lo)>=0||String(s.chain).toLowerCase().indexOf(lo)>=0;});if(sys)openSystem(sys);else openNotFound(q,lo.indexOf("src-")===0?"record":"system");}
+var sb=document.getElementById("searchBtn"),si=document.getElementById("searchInput");if(sb)sb.addEventListener("click",doSearch);if(si)si.addEventListener("keydown",function(e){if(e.key==="Enter")doSearch();});document.querySelectorAll(".chip[data-q]").forEach(function(c){c.addEventListener("click",function(){si.value=c.getAttribute("data-q");doSearch();});});document.querySelectorAll(".chip[data-hash]").forEach(function(c){c.addEventListener("click",function(){var a=ATTS[0];if(a){si.value=a.recordId||a.hash;openAttestation(a);}});});
+document.querySelectorAll("#sysFilter .chip").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll("#sysFilter .chip").forEach(function(x){x.style.borderColor="";x.style.color="";});c.style.borderColor="var(--brand)";c.style.color="var(--brand)";curFilter=c.getAttribute("data-f");renderGrid();});});
+var lm=document.getElementById("loadMore");if(lm)lm.addEventListener("click",function(){shown=shown.concat(EXTRA);renderGrid();this.style.display="none";});
+function buildAnalytics(){var modules=ANALYTICS.interceptionTypes||[],series=modules.map(function(d){return +d.v||0;}),total=series.reduce(function(a,b){return a+b;},0)||ATTS.length;ANALYTICS.moduleSeries=series;var cv=document.getElementById("chartVolume");if(cv)cv.innerHTML=lineChart(series,600,140,"#4B49F5");var nv=document.getElementById("networkModuleTotal");if(nv)nv.innerHTML=compact(total)+' <span style="font-size:13px;color:var(--ink-3);font-weight:600">条资料</span>';var cd=document.getElementById("chartDonut");if(cd)cd.innerHTML=donut(ANALYTICS.resultDistribution||[],150);var cb=document.getElementById("chartBars");if(cb)cb.innerHTML=bars(modules);var cc=document.getElementById("chartChains");if(cc)cc.innerHTML=bars(ANALYTICS.chainDistribution||[]);}
+function reveals(){if(!window.IntersectionObserver){document.querySelectorAll(".reveal").forEach(function(n){n.classList.add("in");});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.1});document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});}
+var burger=document.getElementById("burger");if(burger){var menu=document.createElement("div");menu.style.cssText="position:fixed;top:66px;left:0;right:0;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);z-index:79;display:none;flex-direction:column;padding:10px 16px";["产品能力 #explorer","合作伙伴 #systems","服务概览 #analytics","服务说明 #tech"].forEach(function(p){var sp=p.split(" "),a=document.createElement("a");a.href=sp[1];a.style.cssText="padding:12px 6px;font-weight:600;border-bottom:1px solid var(--line-2)";a.textContent=sp[0];a.addEventListener("click",function(){menu.style.display="none";});menu.appendChild(a);});document.body.appendChild(menu);burger.addEventListener("click",function(){menu.style.display=menu.style.display==="flex"?"none":"flex";});}
+function openContact(){sheet.innerHTML='<div class="sheet-hd"><button class="x" id="closeX" aria-label="关闭">×</button><h3 style="font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.5px">提交合作信息</h3><div class="muted" style="font-size:13px;margin-top:8px">新增真实交易所、修正合作页面或补充合作资料。</div></div><div class="sheet-body"><form id="applyForm" style="display:flex;flex-direction:column;gap:14px"><div><label style="font-size:12.5px;font-weight:600;color:var(--ink-2)">交易所 / 机构</label><input required name="name" class="finput" placeholder="例如 CoinEx"></div><div><label style="font-size:12.5px;font-weight:600;color:var(--ink-2)">邮箱</label><input required type="email" name="email" class="finput" placeholder="contact@yuscan.li"></div><div><label style="font-size:12.5px;font-weight:600;color:var(--ink-2)">合作资料 URL</label><input name="url" class="finput" placeholder="https://..."></div><div><label style="font-size:12.5px;font-weight:600;color:var(--ink-2)">说明</label><textarea name="msg" rows="3" class="finput" placeholder="需要新增或修正的内容"></textarea></div><button type="submit" class="btn btn-primary btn-lg" style="justify-content:center">提交</button><div class="muted" style="font-size:11.5px;text-align:center">提交只用于合作资料更正，不自动改变合作状态。</div></form></div>';modal.classList.add("open");document.body.style.overflow="hidden";bindClose();var f=document.getElementById("applyForm");f.addEventListener("submit",function(e){e.preventDefault();var email=(new FormData(f).get("email")||"").toString().trim();f.parentNode.innerHTML='<div style="text-align:center;padding:34px 12px"><div style="width:66px;height:66px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px">✓</div><h3 style="font-family:var(--display);font-size:20px;font-weight:800">已收到合作资料更正</h3><p class="muted" style="font-size:14px;margin-top:10px">我们会通过 <b style="color:var(--ink)">'+esc(email)+'</b> 跟进。</p><button class="btn btn-ghost btn-lg" id="okBtn" style="margin-top:20px">完成</button></div>';document.getElementById("okBtn").addEventListener("click",closeModal);});}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-apply]");if(a){e.preventDefault();openContact();return;}var pr=e.target.closest("[data-print]");if(pr){e.preventDefault();if(window.print)window.print();return;}});
+(function(){var links=[].slice.call(document.querySelectorAll('.nav-links a')),map={};links.forEach(function(a){var h=a.getAttribute('href')||'';if(h.charAt(0)==='#'&&h.length>1)map[h.slice(1)]=a;});var ids=Object.keys(map);if(!ids.length||!window.IntersectionObserver)return;var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active');});if(map[e.target.id])map[e.target.id].classList.add('active');}});},{rootMargin:"-45% 0px -50% 0px",threshold:0});ids.forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el);});})();
+function boot(data){NOW=Date.now();CHAINS=data.chains||{};SYSTEMS=data.systems||[];EXTRA=data.extra||[];ANALYTICS=data.analytics||{};SUMMARY=data.summary||{};SUMMARY.updatedAt=null;ATTS=(data.attestations||[]).map(function(a){a.sys=byId(a.sysId)||SYSTEMS[0];return a;});shown=SYSTEMS.slice();updateSummary(data);renderGrid();initFeed();buildAnalytics();reveals();var hs=document.getElementById("heroStats");if(hs&&window.IntersectionObserver){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){runCounters();io2.disconnect();}});},{threshold:0.2});io2.observe(hs);}setTimeout(runCounters,1600);if(!DATA_POLL)DATA_POLL=setInterval(function(){if(document.visibilityState==="visible")refreshSnapshot();},900000);}
+function initialServiceData(){var d=window.YUSCAN_SERVICE_DATA;if(!d)return null;return JSON.parse(JSON.stringify(d));}
+function usableSnapshot(data){if(!(data&&data.operator&&data.operator.name==="Jinyu"&&data.summary&&data.summary.profileModules===3&&Array.isArray(data.systems)&&data.systems.length===10&&Array.isArray(data.attestations)&&data.attestations.length===30))return false;var expected="ascendex,bigone,bingx,bitmart,coinex,dydx,lbank,phemex,woox,xt",ids=data.systems.map(function(s){return s&&s.id;}).sort();if(ids.join(",")!==expected||new Set(ids).size!==10)return false;var seen={},counts={};ids.forEach(function(id){counts[id]=0;});for(var i=0;i<data.attestations.length;i++){var a=data.attestations[i];if(!a||!a.recordId||seen[a.recordId]||!Object.prototype.hasOwnProperty.call(counts,a.sysId))return false;seen[a.recordId]=1;counts[a.sysId]++;}return ids.every(function(id){return counts[id]===3;});}
+function fetchSnapshot(){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort();},5000):null;return fetch("./api/snapshot",{cache:"no-store",signal:c?c.signal:void 0}).then(function(r){if(!r.ok)throw 0;var source=r.headers&&r.headers.get?r.headers.get("x-yuscan-source"):"unknown";return r.json().then(function(data){data._deliverySource=source||data._deliverySource||"unknown";return data;});}).then(function(data){if(!usableSnapshot(data))throw 0;return data;}).then(function(data){if(t)clearTimeout(t);return data;},function(err){if(t)clearTimeout(t);throw err;});}
+function refreshSnapshot(){fetchSnapshot().then(function(data){if(usableSnapshot(data))boot(data);}).catch(function(){});}
+function dataError(){var msg="无法加载服务信息，请稍后重试。";var b=document.getElementById("feedBody");if(b)b.innerHTML='<tr><td colspan="8" style="padding:22px;text-align:center;color:#a9700a">'+msg+'</td></tr>';var sg=document.getElementById("sysGrid");if(sg)sg.innerHTML='<div style="padding:18px;color:#a9700a;font-size:13px">'+msg+'</div>';}
+var initial=initialServiceData();
+if(usableSnapshot(initial))boot(initial);
+try{fetchSnapshot().then(function(data){if(usableSnapshot(data))boot(data);else if(!usableSnapshot(initial))dataError();}).catch(function(){if(!usableSnapshot(initial))dataError();});}catch(e){if(!usableSnapshot(initial))dataError();}
+})();
+</script>
+</body>
+</html>
